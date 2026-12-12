@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="FOODIE – Smart Food Ordering App. Good Food, Good Mood! Discover restaurants, browse menus, customize orders, and track delivery." />
+  <title>FOODIE – Smart Food Ordering App</title>
+
+  <!-- Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="icon" type="image/svg+xml" href="assets/icons/foodie-logo.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <!-- Desktop Sticky Top Navigation (hidden on Splash & Auth, shown >= 768px) -->
+    <header class="desktop-nav hidden" id="desktop-nav" aria-label="Primary Navigation">
+      <div class="desktop-nav-inner">
+        <button class="brand-lockup" type="button" data-nav="home" aria-label="FOODIE Home">
+          <img src="assets/icons/foodie-logo.svg" alt="" class="brand-logo-sm" />
+          <span class="brand-wordmark">FOODIE</span>
+        </button>
+
+        <button class="location-pill" type="button" id="desktop-location-btn" data-nav="profile" title="Manage delivery addresses">
+          <span class="icon-slot" data-icon="map-pin"></span>
+          <span class="location-text" id="desktop-location-text">Hostel Block B, Bengaluru</span>
+          <span class="icon-slot" data-icon="chevron-down"></span>
+        </button>
+
+        <nav class="desktop-links">
+          <button type="button" class="desktop-link active" data-nav="home">
+            <span class="icon-slot" data-icon="home"></span>
+            <span>Home</span>
+          </button>
+          <button type="button" class="desktop-link" data-nav="explore">
+            <span class="icon-slot" data-icon="search"></span>
+            <span>Explore</span>
+          </button>
+          <button type="button" class="desktop-link" data-nav="orders">
+            <span class="icon-slot" data-icon="receipt"></span>
+            <span>My Orders</span>
+          </button>
+          <button type="button" class="desktop-link" data-nav="profile">
+            <span class="icon-slot" data-icon="user"></span>
+            <span>Profile</span>
+          </button>
+        </nav>
+
+        <button type="button" class="desktop-cart-btn" data-nav="cart" aria-label="Open Shopping Cart">
+          <span class="icon-slot" data-icon="shopping-bag"></span>
+          <span>Cart</span>
+          <span class="badge-count" id="desktop-cart-badge">0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Screen Container -->
+    <main class="app-main" id="app-main">
+
+      <!-- =========================================================
+           LOGIN AND SIGNUP
+      ========================================================== -->
+      <section class="screen screen-auth" id="screen-auth" aria-label="Login and Sign Up" hidden>
+        <div class="auth-wrapper">
+          <div class="auth-header">
+            <button type="button" class="icon-btn" id="btn-auth-back" aria-label="Back to Home">
+              <span class="icon-slot" data-icon="arrow-left"></span>
+            </button>
+            <div class="auth-brand-mini">
+              <img src="assets/icons/foodie-logo.svg" alt="FOODIE Logo" />
+              <span>FOODIE</span>
+            </div>
+            <span class="demo-pill">Demo Auth</span>
+          </div>
+
+          <div class="auth-card">
+            <div class="auth-intro">
+              <h2 id="auth-heading">Welcome Back!</h2>
+              <p id="auth-subheading">Sign in to explore delicious meals and track your orders.</p>
+            </div>
+
+            <div class="segmented-tabs" role="tablist" aria-label="Authentication Mode">
+              <button type="button" class="segmented-tab active" id="tab-login" data-auth-mode="login" role="tab" aria-selected="true">Login</button>
+              <button type="button" class="segmented-tab" id="tab-signup" data-auth-mode="signup" role="tab" aria-selected="false">Sign Up</button>
+            </div>
+
+            <form id="auth-form" novalidate>
+              <div class="form-group hidden" id="auth-name-group">
+                <label for="auth-name">Full Name</label>
+                <div class="input-with-icon">
+                  <span class="icon-slot input-icon" data-icon="user"></span>
+                  <input type="text" id="auth-name" name="name" placeholder="e.g. Aarav Sharma" autocomplete="name" />
+                </div>
+                <span class="field-error" id="auth-name-error" role="alert"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="auth-email">Email Address</label>
+                <div class="input-with-icon">
+                  <span class="icon-slot input-icon" data-icon="mail"></span>
+                  <input type="email" id="auth-email" name="email" placeholder="you@example.com" autocomplete="email" required />
+                </div>
+                <span class="field-error" id="auth-email-error" role="alert"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="auth-password">Password</label>
+                <div class="input-with-icon">
+                  <span class="icon-slot input-icon" data-icon="lock"></span>
+                  <input type="password" id="auth-password" name="password" placeholder="Minimum 6 characters" autocomplete="current-password" required />
+                  <button type="button" class="input-action-btn" id="btn-toggle-password" aria-label="Show password">
+                    <span class="icon-slot" data-icon="eye"></span>
+                  </button>
+                </div>
+                <span class="field-error" id="auth-password-error" role="alert"></span>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-lg btn-full" id="btn-auth-submit">
+                Login to FOODIE
+              </button>
+            </form>
+
+            <div class="auth-divider"><span>or try instantly</span></div>
+
+            <button type="button" class="btn btn-secondary btn-full" id="btn-demo-login">
+              <span class="icon-slot" data-icon="sparkles"></span>
+              <span>Continue as Demo User</span>
+            </button>
+
+            <p class="auth-switch-hint" id="auth-switch-hint">
+              New to FOODIE? <button type="button" class="link-btn" id="btn-switch-to-signup">Create an account</button>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           HOME DASHBOARD
+      ========================================================== -->
+      <section class="screen screen-home active" id="screen-home" aria-label="Home Dashboard">
+        <!-- Mobile & Top Greeting Header -->
+        <div class="home-header">
+          <div class="home-greeting">
+            <p class="greeting-sub" id="home-welcome">Good Food, Good Mood!</p>
+            <button type="button" class="home-address-trigger" id="btn-home-address" data-nav="profile">
+              <span class="icon-slot text-orange" data-icon="map-pin"></span>
+              <span id="home-address-text">Hostel Block B, Bengaluru</span>
+              <span class="icon-slot" data-icon="chevron-down"></span>
+            </button>
+          </div>
+
+          <div class="home-header-actions">
+            <button type="button" class="icon-btn mobile-only-cart" data-nav="cart" aria-label="Open Cart">
+              <span class="icon-slot" data-icon="shopping-bag"></span>
+              <span class="mini-badge" id="home-cart-badge">0</span>
+            </button>
+            <button type="button" class="avatar-btn" id="btn-home-profile" data-nav="profile" aria-label="User Profile">
+              <span id="home-avatar-initials">AS</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Home Search Bar -->
+        <form class="search-bar-form" id="home-search-form" role="search">
+          <span class="icon-slot search-bar-icon" data-icon="search"></span>
+          <input type="search" id="home-search-input" placeholder="Search for biryani, pizza, burgers or restaurants..." aria-label="Search food or restaurants" />
+          <button type="submit" class="search-filter-btn" aria-label="Search and filter">
+            <span class="icon-slot" data-icon="sliders"></span>
+          </button>
+        </form>
+
+        <!-- Promotional Banner -->
+        <div class="promo-banner" role="region" aria-label="Special Promotion">
+          <div class="promo-content">
+            <span class="promo-badge">LIMITED OFFER</span>
+            <h2>Get 20% OFF Your Feast!</h2>
+            <p>Use code <strong>FOODIE50</strong> at checkout on orders above ₹200.</p>
+            <div class="promo-actions">
+              <button type="button" class="btn btn-white btn-sm" id="btn-promo-explore">Order Now</button>
+              <button type="button" class="btn btn-ghost-white btn-sm" id="btn-copy-promo" data-code="FOODIE50">
+                <span class="icon-slot" data-icon="copy"></span>
+                <span>Copy FOODIE50</span>
+              </button>
+            </div>
+          </div>
+          <div class="promo-art">
+            <img src="assets/images/food-pizza.svg" alt="Featured pizza offer" />
+          </div>
+        </div>
+
+        <!-- Food Categories -->
+        <div class="section-block">
+          <div class="section-header">
+            <h3>Food Categories</h3>
+            <button type="button" class="link-btn" data-nav="explore">See All</button>
+          </div>
+          <div class="categories-strip" id="home-categories" role="list"></div>
+        </div>
+
+        <!-- Popular Restaurants -->
+        <div class="section-block">
+          <div class="section-header">
+            <h3>Popular Restaurants</h3>
+            <button type="button" class="link-btn" data-nav="explore">View All</button>
+          </div>
+          <div class="restaurants-grid" id="home-restaurants"></div>
+        </div>
+
+        <!-- Recommended Dishes -->
+        <div class="section-block">
+          <div class="section-header">
+            <h3>Recommended Dishes</h3>
+            <button type="button" class="link-btn" id="btn-home-see-dishes">Explore Menu</button>
+          </div>
+          <div class="dishes-grid" id="home-recommended"></div>
+        </div>
+
+        <!-- Special Offers -->
+        <div class="section-block">
+          <div class="section-header">
+            <h3>Special Offers &amp; Combos</h3>
+            <span class="section-pill">Save More</span>
+          </div>
+          <div class="offers-grid" id="home-offers"></div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SCREEN 4: SEARCH AND EXPLORE
+      ========================================================== -->
+      <section class="screen screen-explore" id="screen-explore" aria-label="Search and Explore" hidden>
+        <div class="screen-topbar">
+          <button type="button" class="icon-btn" id="btn-explore-back" aria-label="Back to Home">
+            <span class="icon-slot" data-icon="arrow-left"></span>
+          </button>
+          <h2 class="screen-title">Search &amp; Explore</h2>
+          <button type="button" class="link-btn" id="btn-reset-filters">Reset</button>
+        </div>
+
+        <!-- Live Search Input -->
+        <div class="search-bar-form explore-search-wrap">
+          <span class="icon-slot search-bar-icon" data-icon="search"></span>
+          <input type="search" id="explore-search-input" placeholder="Search dishes, cuisines, or restaurants..." aria-label="Search dishes or restaurants" />
+          <button type="button" class="input-clear-btn hidden" id="btn-clear-search" aria-label="Clear search">
+            <span class="icon-slot" data-icon="x"></span>
+          </button>
+        </div>
+
+        <!-- Category Chips -->
+        <div class="filter-chips-scroll" id="explore-category-chips" role="tablist" aria-label="Filter by food category"></div>
+
+        <!-- Filter & Sort Controls -->
+        <div class="filter-toolbar">
+          <div class="filter-select-group">
+            <label for="filter-price" class="sr-only">Filter by price</label>
+            <select id="filter-price" class="select-control">
+              <option value="all">Price: All</option>
+              <option value="under-200">Under ₹200</option>
+              <option value="200-350">₹200 – ₹350</option>
+              <option value="above-350">Above ₹350</option>
+            </select>
+          </div>
+
+          <div class="filter-select-group">
+            <label for="filter-rating" class="sr-only">Filter by rating</label>
+            <select id="filter-rating" class="select-control">
+              <option value="0">Rating: All</option>
+              <option value="4.0">4.0★ &amp; above</option>
+              <option value="4.5">4.5★ &amp; above</option>
+              <option value="4.7">4.7★ &amp; above</option>
+            </select>
+          </div>
+
+          <div class="filter-select-group">
+            <label for="filter-sort" class="sr-only">Sort dishes</label>
+            <select id="filter-sort" class="select-control">
+              <option value="recommended">Sort: Recommended</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating-desc">Rating: High to Low</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Matching Restaurants -->
+        <div class="section-block" id="explore-restaurants-wrap">
+          <div class="section-header">
+            <h3>Matching Restaurants</h3>
+            <span class="muted-count" id="explore-restaurants-count"></span>
+          </div>
+          <div class="restaurants-grid" id="explore-restaurants"></div>
+        </div>
+
+        <!-- Matching Dishes -->
+        <div class="section-block">
+          <div class="section-header">
+            <h3>Dishes</h3>
+            <span class="muted-count" id="explore-count"></span>
+          </div>
+          <div class="dishes-grid" id="explore-results"></div>
+
+          <!-- Empty Search State -->
+          <div class="empty-state hidden" id="explore-empty">
+            <div class="empty-icon-circle">
+              <span class="icon-slot" data-icon="search"></span>
+            </div>
+            <h4>No matching food found</h4>
+            <p>Try clearing your price or rating filters, or search for Pizza, Biryani, Burger, or Pasta.</p>
+            <button type="button" class="btn btn-primary" id="btn-empty-reset">Clear All Filters</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SCREEN 5: RESTAURANT DETAILS
+      ========================================================== -->
+      <section class="screen screen-restaurant" id="screen-restaurant" aria-label="Restaurant Details" hidden>
+        <div class="screen-topbar">
+          <button type="button" class="icon-btn" id="btn-restaurant-back" aria-label="Go Back">
+            <span class="icon-slot" data-icon="arrow-left"></span>
+          </button>
+          <h2 class="screen-title" id="restaurant-topbar-title">Restaurant</h2>
+          <button type="button" class="icon-btn" id="btn-restaurant-fav" aria-label="Toggle Favorite">
+            <span class="icon-slot" data-icon="heart"></span>
+          </button>
+        </div>
+
+        <div class="restaurant-hero-card" id="restaurant-hero"></div>
+
+        <div class="restaurant-menu-controls">
+          <div class="search-bar-form compact">
+            <span class="icon-slot search-bar-icon" data-icon="search"></span>
+            <input type="search" id="restaurant-menu-search" placeholder="Search in this restaurant's menu..." aria-label="Search restaurant menu" />
+          </div>
+          <div class="filter-chips-scroll" id="restaurant-menu-tabs"></div>
+        </div>
+
+        <div class="section-block">
+          <div class="section-header">
+            <h3>Full Menu</h3>
+            <span class="muted-count" id="restaurant-menu-count"></span>
+          </div>
+          <div class="menu-list" id="restaurant-menu"></div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SCREEN 6: FOOD DETAILS
+      ========================================================== -->
+      <section class="screen screen-food" id="screen-food" aria-label="Food Details" hidden>
+        <div class="screen-topbar">
+          <button type="button" class="icon-btn" id="btn-food-back" aria-label="Go Back">
+            <span class="icon-slot" data-icon="arrow-left"></span>
+          </button>
+          <h2 class="screen-title">Dish Details</h2>
+          <button type="button" class="icon-btn" data-nav="cart" aria-label="Open Cart">
+            <span class="icon-slot" data-icon="shopping-bag"></span>
+            <span class="mini-badge" id="food-cart-badge">0</span>
+          </button>
+        </div>
+
+        <div class="food-detail-layout">
+          <div class="food-detail-media">
+            <img id="food-detail-img" src="assets/images/food-pizza.svg" alt="Selected dish image" />
+            <div class="food-media-badges">
+              <span class="rating-pill" id="food-detail-rating">★ 4.8</span>
+              <span class="diet-pill" id="food-detail-diet">Veg</span>
+            </div>
+          </div>
+
+          <div class="food-detail-info">
+            <button type="button" class="restaurant-chip-link" id="food-detail-restaurant">
+              <span class="icon-slot" data-icon="store"></span>
+              <span id="food-detail-restaurant-name">Restaurant Name</span>
+            </button>
+
+            <h2 class="food-detail-title" id="food-detail-name">Dish Name</h2>
+            <p class="food-detail-price" id="food-detail-price">₹299</p>
+
+            <div class="food-meta-row">
+              <span class="meta-chip"><span class="icon-slot" data-icon="tag"></span> <span id="food-detail-category">Pizza</span></span>
+              <span class="meta-chip"><span class="icon-slot" data-icon="clock"></span> <span id="food-detail-prep">20 mins</span></span>
+              <span class="meta-chip"><span class="icon-slot" data-icon="flame"></span> <span id="food-detail-calories">420 kcal</span></span>
+            </div>
+
+            <p class="food-detail-desc" id="food-detail-desc"></p>
+
+            <div class="form-group">
+              <label for="food-detail-note">Cooking Instructions (Optional)</label>
+              <input type="text" id="food-detail-note" placeholder="e.g., Less spicy, extra cheese, no onions" maxlength="80" />
+            </div>
+
+            <div class="food-action-bar">
+              <div class="qty-stepper lg" aria-label="Select quantity">
+                <button type="button" class="qty-btn" id="btn-food-qty-minus" aria-label="Decrease quantity">−</button>
+                <span class="qty-value" id="food-detail-qty">1</span>
+                <button type="button" class="qty-btn" id="btn-food-qty-plus" aria-label="Increase quantity">+</button>
+              </div>
+
+              <button type="button" class="btn btn-primary btn-lg flex-1" id="btn-food-add">
+                <span class="icon-slot" data-icon="shopping-bag"></span>
+                <span id="btn-food-add-label">Add to Cart · ₹299</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SCREEN 7: SHOPPING CART
+      ========================================================== -->
+      <section class="screen screen-cart" id="screen-cart" aria-label="Shopping Cart" hidden>
+        <div class="screen-topbar">
+          <button type="button" class="icon-btn" id="btn-cart-back" aria-label="Go Back">
+            <span class="icon-slot" data-icon="arrow-left"></span>
+          </button>
+          <h2 class="screen-title">Shopping Cart</h2>
+          <button type="button" class="link-btn text-error" id="btn-clear-cart">Clear</button>
+        </div>
+
+        <!-- Empty Cart State -->
+        <div class="empty-state" id="cart-empty">
+          <img src="assets/icons/empty-cart.svg" alt="Empty cart illustration" class="empty-illustration" />
+          <h3>Your Cart is Empty</h3>
+          <p>Looks like you haven't added any delicious dishes yet. Explore top restaurants near you!</p>
+          <button type="button" class="btn btn-primary btn-lg" id="btn-cart-browse">Browse Food</button>
+        </div>
+
+        <!-- Cart Content -->
+        <div class="cart-layout hidden" id="cart-content">
+          <div class="cart-items-col">
+            <div class="free-delivery-banner" id="cart-free-delivery-banner"></div>
+            <div class="cart-items-list" id="cart-items-list"></div>
+          </div>
+
+          <aside class="bill-summary-card" aria-label="Bill Summary">
+            <h3>Bill Summary</h3>
+            <div class="bill-row">
+              <span>Item Subtotal</span>
+              <span id="cart-subtotal">₹0</span>
+            </div>
+            <div class="bill-row">
+              <span>Delivery Charge</span>
+              <span id="cart-delivery">₹0</span>
+            </div>
+            <div class="bill-row text-success" id="cart-discount-row">
+              <span>Coupon Discount <small id="cart-coupon-label"></small></span>
+              <span id="cart-discount">-₹0</span>
+            </div>
+            <hr class="bill-divider" />
+            <div class="bill-row bill-total">
+              <span>Total Amount</span>
+              <span id="cart-total">₹0</span>
+            </div>
+            <p class="bill-hint">Apply promo codes like <strong>FOODIE50</strong> on the next step.</p>
+            <button type="button" class="btn btn-primary btn-lg btn-full" id="btn-proceed-checkout">
+              <span>Proceed to Checkout</span>
+              <span class="icon-slot" data-icon="arrow-right"></span>
+            </button>
+          </aside>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SCREEN 8: CHECKOUT
+      ========================================================== -->
+      <section class="screen screen-checkout" id="screen-checkout" aria-label="Checkout" hidden>
+        <div class="screen-topbar">
+          <button type="button" class="icon-btn" id="btn-checkout-back" aria-label="Back to Cart">
+            <span class="icon-slot" data-icon="arrow-left"></span>
+          </button>
+          <h2 class="screen-title">Checkout</h2>
+          <span class="step-pill">Step 1 of 2</span>
+        </div>
+
+        <div class="checkout-layout">
+          <div class="checkout-left">
+            <!-- Delivery Address -->
+            <div class="surface-card">
+              <div class="card-header-row">
+                <h3><span class="icon-slot text-orange" data-icon="map-pin"></span> Delivery Address</h3>
+                <button type="button" class="link-btn" id="btn-toggle-new-address">+ Add New</button>
+              </div>
+
+              <div class="address-options" id="checkout-address-list"></div>
+              <span class="field-error" id="checkout-address-error" role="alert"></span>
+
+              <form class="inline-subform hidden" id="checkout-new-address-form" novalidate>
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="new-addr-label">Label</label>
+                    <input type="text" id="new-addr-label" placeholder="Home / Hostel / Work" />
+                  </div>
+                  <div class="form-group">
+                    <label for="new-addr-pincode">Pincode</label>
+                    <input type="text" id="new-addr-pincode" placeholder="560001" maxlength="6" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="new-addr-street">Complete Street Address</label>
+                  <input type="text" id="new-addr-street" placeholder="Room / Flat No., Street, Landmark" />
+                </div>
+                <div class="form-group">
+                  <label for="new-addr-city">City</label>
+                  <input type="text" id="new-addr-city" placeholder="Bengaluru" />
+                </div>
+                <div class="inline-subform-actions">
+                  <button type="button" class="btn btn-secondary btn-sm" id="btn-cancel-new-address">Cancel</button>
+                  <button type="submit" class="btn btn-primary btn-sm">Save Address</button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Contact Details -->
+            <div class="surface-card">
+              <h3><span class="icon-slot text-orange" data-icon="phone"></span> Contact Details</h3>
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="checkout-name">Recipient Name</label>
+                  <input type="text" id="checkout-name" placeholder="Full Name" required />
+                  <span class="field-error" id="checkout-name-error" role="alert"></span>
+                </div>
+                <div class="form-group">
+                  <label for="checkout-phone">Phone Number</label>
+                  <input type="tel" id="checkout-phone" placeholder="10-digit mobile number" maxlength="10" required />
+                  <span class="field-error" id="checkout-phone-error" role="alert"></span>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="checkout-instructions">Delivery Instructions (Optional)</label>
+                <input type="text" id="checkout-instructions" placeholder="e.g. Call on arrival, leave at security gate" />
+              </div>
+            </div>
+          </div>
+
+          <div class="checkout-right">
+            <!-- Coupon Code -->
+            <div class="surface-card">
+              <h3><span class="icon-slot text-orange" data-icon="tag"></span> Apply Coupon</h3>
+              <div class="coupon-input-row">
+                <input type="text" id="checkout-coupon-input" placeholder="Enter coupon code (e.g. FOODIE50)" aria-label="Coupon Code" />
+                <button type="button" class="btn btn-primary" id="btn-apply-coupon">Apply</button>
+              </div>
+              <div class="coupon-feedback" id="checkout-coupon-feedback" role="status"></div>
+              <div class="coupon-chips" aria-label="Available Demo Coupons">
+                <button type="button" class="coupon-chip" data-coupon="FOODIE50"><strong>FOODIE50</strong> · 20% off (₹200+)</button>
+                <button type="button" class="coupon-chip" data-coupon="WELCOME100"><strong>WELCOME100</strong> · ₹100 off (₹399+)</button>
+                <button type="button" class="coupon-chip" data-coupon="FREEDEL"><strong>FREEDEL</strong> · Free Delivery</button>
+              </div>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="surface-card">
+              <h3><span class="icon-slot text-orange" data-icon="receipt"></span> Order Summary</h3>
+              <div class="checkout-items-summary" id="checkout-items-summary"></div>
+              <hr class="bill-divider" />
+              <div class="bill-row"><span>Subtotal</span><span id="checkout-subtotal">₹0</span></div>
+              <div class="bill-row"><span>Delivery Fee</span><span id="checkout-delivery">₹0</span></div>
+              <div class="bill-row text-success">
+                <span>Discount <small id="checkout-coupon-tag"></small></span>
+                <span id="checkout-discount">-₹0</span>
+              </div>
+              <hr class="bill-divider" />
+              <div class="bill-row bill-total">
+                <span>Payable Amount</span>
+                <span id="checkout-total">₹0</span>
+              </div>
+
+              <button type="button" class="btn btn-primary btn-lg btn-full" id="btn-to-payment">
+                <span>Select Payment Method</span>
+                <span class="icon-slot" data-icon="arrow-right"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SCREEN 9: PAYMENT (DEMO ONLY)
+      ========================================================== -->
+      <section class="screen screen-payment" id="screen-payment" aria-label="Demo Payment" hidden>
+        <div class="screen-topbar">
+          <button type="button" class="icon-btn" id="btn-payment-back" aria-label="Back to Checkout">
+            <span class="icon-slot" data-icon="arrow-left"></span>
+          </button>
+          <h2 class="screen-title">Payment</h2>
+          <span class="step-pill">Step 2 of 2</span>
+        </div>
+
+        <div class="demo-notice-banner" role="note">
+          <span class="icon-slot" data-icon="shield-check"></span>
+          <div>
+            <strong>Demo Payment Simulation:</strong> Do not enter real bank, UPI, or card details. This prototype simulates payment confirmation locally.
+          </div>
+        </div>
+
+        <div class="payment-layout">
+          <div class="payment-methods-col">
+            <div class="payment-amount-bar">
+              <span>Total Amount to Pay</span>
+              <strong id="payment-total-display">₹0</strong>
+            </div>
+
+            <div class="payment-options" role="radiogroup" aria-label="Choose Demo Payment Method">
+              <!-- Cash on Delivery -->
+              <label class="payment-option-card active" data-payment="cod">
+                <input type="radio" name="payment-method" value="cod" checked />
+                <div class="payment-option-header">
+                  <div class="payment-icon-box"><span class="icon-slot" data-icon="banknote"></span></div>
+                  <div>
+                    <strong>Cash on Delivery (COD)</strong>
+                    <p>Pay via cash or QR when your order arrives at your door.</p>
+                  </div>
+                </div>
+              </label>
+
+              <!-- UPI (Demo) -->
+              <label class="payment-option-card" data-payment="upi">
+                <input type="radio" name="payment-method" value="upi" />
+                <div class="payment-option-header">
+                  <div class="payment-icon-box"><span class="icon-slot" data-icon="smartphone"></span></div>
+                  <div>
+                    <strong>UPI (Demo Simulation)</strong>
+                    <p>Instant simulated UPI approval using a demo handle.</p>
+                  </div>
+                </div>
+                <div class="payment-subpanel hidden" id="panel-upi">
+                  <div class="upi-apps-row">
+                    <button type="button" class="upi-app-chip active" data-upi="foodie.demo@okaxis">GPay Demo</button>
+                    <button type="button" class="upi-app-chip" data-upi="foodie.demo@ybl">PhonePe Demo</button>
+                    <button type="button" class="upi-app-chip" data-upi="foodie.demo@paytm">Paytm Demo</button>
+                  </div>
+                  <div class="form-group">
+                    <label for="payment-upi-id">Demo UPI ID</label>
+                    <input type="text" id="payment-upi-id" value="foodie.demo@okaxis" placeholder="demo@okaxis" />
+                    <span class="field-error" id="payment-upi-error" role="alert"></span>
+                  </div>
+                </div>
+              </label>
+
+              <!-- Credit / Debit Card (Demo) -->
+              <label class="payment-option-card" data-payment="card">
+                <input type="radio" name="payment-method" value="card" />
+                <div class="payment-option-header">
+                  <div class="payment-icon-box"><span class="icon-slot" data-icon="credit-card"></span></div>
+                  <div>
+                    <strong>Credit / Debit Card (Demo)</strong>
+                    <p>Pre-filled test card placeholder for UI/UX demonstration.</p>
+                  </div>
+                </div>
+                <div class="payment-subpanel hidden" id="panel-card">
+                  <div class="form-group">
+                    <label for="payment-card-number">Demo Card Number (Test Only)</label>
+                    <input type="text" id="payment-card-number" value="4242 4242 4242 4242" maxlength="19" placeholder="4242 4242 4242 4242" />
+                    <span class="field-error" id="payment-card-error" role="alert"></span>
+                  </div>
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="payment-card-expiry">Demo Expiry</label>
+                      <input type="text" id="payment-card-expiry" value="12/28" maxlength="5" placeholder="MM/YY" />
+                    </div>
+                    <div class="form-group">
+                      <label for="payment-card-cvv">Demo Code</label>
+                      <input type="password" id="payment-card-cvv" value="000" maxlength="3" placeholder="000" />
+                    </div>
+                  </div>
+                </div>
+              </label>
+            </div>
+
+            <button type="button" class="btn btn-primary btn-lg btn-full" id="btn-place-order">
+              <span class="icon-slot" data-icon="check-circle"></span>
+              <span id="btn-place-order-label">Place Demo Order</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SCREEN 10: ORDER CONFIRMATION
+      ========================================================== -->
+      <section class="screen screen-confirmation" id="screen-confirmation" aria-label="Order Confirmation" hidden>
+        <div class="confirmation-card">
+          <div class="confirm-illustration-wrap">
+            <img src="assets/images/order-success.jpg" alt="Order Confirmed Illustration" class="confirm-illustration" />
+          </div>
+
+          <span class="success-pill">
+            <span class="icon-slot" data-icon="check-circle"></span>
+            <span>Order Placed Successfully</span>
+          </span>
+
+          <h2>Thank You for Your Order!</h2>
+          <p class="confirm-sub">Your demo order has been received by the kitchen and is being prepared.</p>
+
+          <div class="confirm-meta-grid">
+            <div class="confirm-meta-box">
+              <small>Demo Order ID</small>
+              <strong id="confirm-order-id">#FD-1001</strong>
+            </div>
+            <div class="confirm-meta-box">
+              <small>Estimated Delivery</small>
+              <strong id="confirm-eta">25–35 mins</strong>
+            </div>
+          </div>
+
+          <div class="confirm-summary-box">
+            <div class="confirm-summary-head">
+              <span id="confirm-restaurant">Restaurant</span>
+              <span id="confirm-payment-method">Cash on Delivery</span>
+            </div>
+            <p class="confirm-address" id="confirm-address"></p>
+            <div class="confirm-items" id="confirm-items"></div>
+            <hr class="bill-divider" />
+            <div class="bill-row bill-total">
+              <span>Total Amount</span>
+              <span id="confirm-total">₹0</span>
+            </div>
+          </div>
+
+          <div class="confirm-actions">
+            <button type="button" class="btn btn-primary btn-lg btn-full" id="btn-confirm-track">
+              <span class="icon-slot" data-icon="truck"></span>
+              <span>Track Order</span>
+            </button>
+            <button type="button" class="btn btn-secondary btn-lg btn-full" id="btn-confirm-home">
+              Back to Home
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SCREEN 11: ORDER TRACKING (SIMULATED)
+      ========================================================== -->
+      <section class="screen screen-tracking" id="screen-tracking" aria-label="Simulated Order Tracking" hidden>
+        <div class="screen-topbar">
+          <button type="button" class="icon-btn" id="btn-tracking-back" aria-label="Go Back">
+            <span class="icon-slot" data-icon="arrow-left"></span>
+          </button>
+          <h2 class="screen-title">Order Tracking</h2>
+          <span class="demo-pill">Simulated</span>
+        </div>
+
+        <div class="demo-notice-banner" role="note">
+          <span class="icon-slot" data-icon="info"></span>
+          <div>
+            <strong>Simulated Status Updates:</strong> Stages advance automatically or via the demo controls below (no real GPS tracking).
+          </div>
+        </div>
+
+        <div class="empty-state hidden" id="tracking-empty">
+          <img src="assets/icons/empty-orders.svg" alt="No active order" class="empty-illustration" />
+          <h3>No Order to Track</h3>
+          <p>Place a demo order first to see simulated live preparation and delivery updates.</p>
+          <button type="button" class="btn btn-primary" data-nav="explore">Explore Food</button>
+        </div>
+
+        <div class="tracking-content" id="tracking-content">
+          <div class="surface-card tracking-header-card">
+            <div class="tracking-order-meta">
+              <div>
+                <small class="muted-label">Tracking Order</small>
+                <h3 id="tracking-order-id">#FD-1001</h3>
+                <p id="tracking-restaurant-name" class="muted-text"></p>
+              </div>
+              <div class="eta-badge">
+                <small>Est. Arrival</small>
+                <strong id="tracking-eta">25 mins</strong>
+              </div>
+            </div>
+
+            <div class="form-group" id="tracking-selector-wrap">
+              <label for="tracking-order-select">Switch Order</label>
+              <select id="tracking-order-select" class="select-control"></select>
+            </div>
+          </div>
+
+          <div class="surface-card">
+            <h3>Order Progress</h3>
+            <div class="tracking-stepper" id="tracking-stepper"></div>
+
+            <div class="tracking-demo-controls">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-simulate-next">
+                <span class="icon-slot" data-icon="fast-forward"></span>
+                <span>Simulate Next Stage</span>
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-simulate-reset">
+                Restart Demo
+              </button>
+            </div>
+          </div>
+
+          <div class="surface-card rider-card">
+            <div class="rider-avatar">RK</div>
+            <div class="rider-info">
+              <strong>Rohan K. (Demo Delivery Partner)</strong>
+              <p id="tracking-status-caption">Assigned to pick up your freshly prepared meal.</p>
+            </div>
+            <button type="button" class="icon-btn" id="btn-call-rider" aria-label="Demo Call Partner">
+              <span class="icon-slot text-orange" data-icon="phone"></span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SCREEN 12: MY ORDERS
+      ========================================================== -->
+      <section class="screen screen-orders" id="screen-orders" aria-label="My Orders" hidden>
+        <div class="screen-topbar">
+          <button type="button" class="icon-btn" id="btn-orders-back" aria-label="Back to Home">
+            <span class="icon-slot" data-icon="arrow-left"></span>
+          </button>
+          <h2 class="screen-title">My Orders</h2>
+          <span class="muted-count" id="orders-count">0 orders</span>
+        </div>
+
+        <!-- Empty Orders State -->
+        <div class="empty-state" id="orders-empty">
+          <img src="assets/icons/empty-orders.svg" alt="No past orders illustration" class="empty-illustration" />
+          <h3>No Orders Yet</h3>
+          <p>Your past and active orders will appear here. Ready to taste something amazing?</p>
+          <button type="button" class="btn btn-primary btn-lg" id="btn-orders-explore">Start Ordering</button>
+        </div>
+
+        <div class="orders-list" id="orders-list"></div>
+      </section>
+
+      <!-- =========================================================
+           SCREEN 13: USER PROFILE
+      ========================================================== -->
+      <section class="screen screen-profile" id="screen-profile" aria-label="User Profile" hidden>
+        <div class="screen-topbar">
+          <button type="button" class="icon-btn" id="btn-profile-back" aria-label="Back to Home">
+            <span class="icon-slot" data-icon="arrow-left"></span>
+          </button>
+          <h2 class="screen-title">My Profile</h2>
+          <button type="button" class="link-btn text-error" id="btn-logout">Logout</button>
+        </div>
+
+        <div class="profile-layout">
+          <!-- Profile Identity Card -->
+          <div class="surface-card profile-hero-card">
+            <div class="profile-avatar-lg" id="profile-avatar-initials">AS</div>
+            <div class="profile-identity">
+              <h3 id="profile-display-name">Aarav Sharma</h3>
+              <p id="profile-display-email">aarav@foodie.demo</p>
+              <p id="profile-display-phone" class="muted-text">+91 9876543210</p>
+            </div>
+            <div class="profile-stats-row">
+              <div class="profile-stat">
+                <strong id="profile-orders-count">0</strong>
+                <span>Orders</span>
+              </div>
+              <div class="profile-stat">
+                <strong id="profile-addresses-count">2</strong>
+                <span>Addresses</span>
+              </div>
+              <div class="profile-stat">
+                <strong id="profile-favs-count">0</strong>
+                <span>Favorites</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Edit Profile Form -->
+          <div class="surface-card">
+            <h3><span class="icon-slot text-orange" data-icon="edit"></span> Edit Profile</h3>
+            <form id="profile-edit-form" novalidate>
+              <div class="form-group">
+                <label for="profile-name-input">Full Name</label>
+                <input type="text" id="profile-name-input" required />
+                <span class="field-error" id="profile-name-error" role="alert"></span>
+              </div>
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="profile-email-input">Email</label>
+                  <input type="email" id="profile-email-input" required />
+                  <span class="field-error" id="profile-email-error" role="alert"></span>
+                </div>
+                <div class="form-group">
+                  <label for="profile-phone-input">Phone Number</label>
+                  <input type="tel" id="profile-phone-input" maxlength="10" required />
+                  <span class="field-error" id="profile-phone-error" role="alert"></span>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary">Save Profile Changes</button>
+            </form>
+          </div>
+
+          <!-- Saved Addresses -->
+          <div class="surface-card">
+            <div class="card-header-row">
+              <h3><span class="icon-slot text-orange" data-icon="map-pin"></span> Saved Addresses</h3>
+              <button type="button" class="link-btn" id="btn-profile-add-address">+ Add Address</button>
+            </div>
+            <div class="profile-addresses-list" id="profile-addresses-list"></div>
+
+            <form class="inline-subform hidden" id="profile-new-address-form" novalidate>
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="prof-addr-label">Label</label>
+                  <input type="text" id="prof-addr-label" placeholder="Home / Hostel" />
+                </div>
+                <div class="form-group">
+                  <label for="prof-addr-pincode">Pincode</label>
+                  <input type="text" id="prof-addr-pincode" placeholder="560001" maxlength="6" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="prof-addr-street">Street Address</label>
+                <input type="text" id="prof-addr-street" placeholder="Building, Street, Landmark" />
+              </div>
+              <div class="form-group">
+                <label for="prof-addr-city">City</label>
+                <input type="text" id="prof-addr-city" placeholder="Bengaluru" />
+              </div>
+              <div class="inline-subform-actions">
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-prof-cancel-addr">Cancel</button>
+                <button type="submit" class="btn btn-primary btn-sm">Save Address</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Favorite Restaurants & Quick Actions -->
+          <div class="surface-card">
+            <h3><span class="icon-slot text-orange" data-icon="heart"></span> Favorite Restaurants</h3>
+            <div id="profile-favorites-list" class="favorites-chip-list"></div>
+          </div>
+
+          <div class="profile-footer-actions">
+            <button type="button" class="btn btn-secondary btn-full" id="btn-profile-orders">
+              <span class="icon-slot" data-icon="receipt"></span>
+              <span>View Order History</span>
+            </button>
+            <button type="button" class="btn btn-danger-outline btn-full" id="btn-profile-logout">
+              <span class="icon-slot" data-icon="log-out"></span>
+              <span>Logout of FOODIE</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Mobile Fixed Bottom Navigation Bar -->
+    <nav class="bottom-nav hidden" id="bottom-nav" aria-label="Mobile Navigation">
+      <button type="button" class="bottom-nav-item active" data-nav="home">
+        <span class="icon-slot" data-icon="home"></span>
+        <span>Home</span>
+      </button>
+      <button type="button" class="bottom-nav-item" data-nav="explore">
+        <span class="icon-slot" data-icon="search"></span>
+        <span>Explore</span>
+      </button>
+      <button type="button" class="bottom-nav-item" data-nav="cart">
+        <span class="nav-icon-wrap">
+          <span class="icon-slot" data-icon="shopping-bag"></span>
+          <span class="badge-count" id="bottom-cart-badge">0</span>
+        </span>
+        <span>Cart</span>
+      </button>
+      <button type="button" class="bottom-nav-item" data-nav="orders">
+        <span class="icon-slot" data-icon="receipt"></span>
+        <span>Orders</span>
+      </button>
+      <button type="button" class="bottom-nav-item" data-nav="profile">
+        <span class="icon-slot" data-icon="user"></span>
+        <span>Profile</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

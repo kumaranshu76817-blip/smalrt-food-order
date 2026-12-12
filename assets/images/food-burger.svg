@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" fill="none">
+  <defs>
+    <radialGradient id="bgb" cx="50%" cy="50%" r="65%">
+      <stop offset="0%" stop-color="#FFF5EA"/>
+      <stop offset="100%" stop-color="#FFE1C6"/>
+    </radialGradient>
+    <linearGradient id="bunTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F7B267"/>
+      <stop offset="100%" stop-color="#D97A2B"/>
+    </linearGradient>
+    <filter id="bshadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#5A280A" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="600" height="420" fill="url(#bgb)"/>
+  <!-- Plate -->
+  <ellipse cx="300" cy="326" rx="205" ry="42" fill="#FFFFFF" filter="url(#bshadow)"/>
+  <!-- Bottom Bun -->
+  <path d="M180 280h240c0 28-22 44-52 44H232c-30 0-52-16-52-44z" fill="#DC8335"/>
+  <!-- Double Smash Patties & Melted Cheese -->
+  <rect x="172" y="246" width="256" height="36" rx="16" fill="#5C321C"/>
+  <path d="M174 246h252l-18 20-26-12-30 22-34-18-32 18-30-16-30 16-24-16-28-14z" fill="#FFB703"/>
+  <rect x="176" y="212" width="248" height="34" rx="15" fill="#6E3B21"/>
+  <path d="M178 214h244l-20 18-28-10-32 19-34-16-32 16-32-16-26 14-40-25z" fill="#FFC300"/>
+  <!-- Tomato & Lettuce -->
+  <rect x="184" y="196" width="232" height="16" rx="8" fill="#E63946"/>
+  <path d="M172 194c16-14 34 8 52-4 18-12 36 10 54-2 18-12 36 10 54-2 18-12 36 10 54-2 16-10 30 6 42 0v14H172v-4z" fill="#38B000"/>
+  <!-- Top Brioche Bun -->
+  <path d="M176 184c0-56 54-94 124-94s124 38 124 94H176z" fill="url(#bunTop)"/>
+  <!-- Sesame seeds -->
+  <g fill="#FFF3D1">
+    <ellipse cx="255" cy="126" rx="7" ry="3.5" transform="rotate(-18 255 126)"/>
+    <ellipse cx="305" cy="116" rx="7" ry="3.5" transform="rotate(12 305 116)"/>
+    <ellipse cx="348" cy="132" rx="7" ry="3.5" transform="rotate(24 348 132)"/>
+    <ellipse cx="224" cy="150" rx="6.5" ry="3" transform="rotate(-10 224 150)"/>
+    <ellipse cx="288" cy="146" rx="7" ry="3.5"/>
+    <ellipse cx="368" cy="158" rx="6.5" ry="3" transform="rotate(15 368 158)"/>
+  </g>
+</svg>

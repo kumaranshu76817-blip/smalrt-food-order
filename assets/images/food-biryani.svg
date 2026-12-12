@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" fill="none">
+  <defs>
+    <radialGradient id="bgi" cx="50%" cy="50%" r="65%">
+      <stop offset="0%" stop-color="#FFF6EB"/>
+      <stop offset="100%" stop-color="#FDE1C8"/>
+    </radialGradient>
+    <filter id="ishadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#5B2A12" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="600" height="420" fill="url(#bgi)"/>
+  <!-- Handi Bowl -->
+  <ellipse cx="300" cy="245" rx="170" ry="118" fill="#FFFFFF" filter="url(#ishadow)"/>
+  <circle cx="300" cy="222" r="138" fill="#4A2C2A"/>
+  <circle cx="300" cy="222" r="122" fill="#FFF7E2"/>
+  <!-- Saffron Rice Swirls -->
+  <circle cx="268" cy="196" r="56" fill="#FFB703" opacity="0.45"/>
+  <circle cx="332" cy="244" r="52" fill="#FB8500" opacity="0.4"/>
+  <!-- Rice Grains -->
+  <g stroke="#F4A261" stroke-width="3" stroke-linecap="round" opacity="0.75">
+    <line x1="230" y1="185" x2="242" y2="178"/>
+    <line x1="278" y1="168" x2="290" y2="174"/>
+    <line x1="336" y1="182" x2="348" y2="174"/>
+    <line x1="218" y1="224" x2="232" y2="230"/>
+    <line x1="286" y1="252" x2="300" y2="244"/>
+    <line x1="354" y1="224" x2="366" y2="234"/>
+    <line x1="260" y1="286" x2="274" y2="278"/>
+    <line x1="322" y1="280" x2="336" y2="288"/>
+  </g>
+  <!-- Spiced Roasted Pieces -->
+  <ellipse cx="264" cy="214" rx="26" ry="18" fill="#B5441C" transform="rotate(-15 264 214)"/>
+  <ellipse cx="334" cy="208" rx="24" ry="16" fill="#A03715" transform="rotate(20 334 208)"/>
+  <ellipse cx="302" cy="254" rx="25" ry="17" fill="#C44D22"/>
+  <!-- Egg Halves / Paneer -->
+  <ellipse cx="242" cy="258" rx="20" ry="14" fill="#FFFFFF"/>
+  <circle cx="242" cy="258" r="7" fill="#FFB703"/>
+  <!-- Mint Leaves -->
+  <path d="M294 198c12-10 24-3 20 10-12 7-22 2-20-10z" fill="#2B9348"/>
+  <path d="M312 184c10-8 20-2 17 9-10 5-18 1-17-9z" fill="#55A630"/>
+  <!-- Raita Side Bowl -->
+  <circle cx="478" cy="300" r="50" fill="#FFFFFF" filter="url(#ishadow)"/>
+  <circle cx="478" cy="300" r="38" fill="#F1FAEE"/>
+  <circle cx="478" cy="300" r="4" fill="#E63946"/>
+  <path d="M472 292c6-5 12-1 10 5-6 3-11 1-10-5z" fill="#2B9348"/>
+</svg>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="50%" r="65%">
+      <stop offset="0%" stop-color="#FFF2E8"/>
+      <stop offset="100%" stop-color="#FFE0CA"/>
+    </radialGradient>
+    <radialGradient id="crust" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#F6B86C"/>
+      <stop offset="82%" stop-color="#E5923A"/>
+      <stop offset="100%" stop-color="#C97222"/>
+    </radialGradient>
+    <radialGradient id="cheese" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FFE58F"/>
+      <stop offset="100%" stop-color="#F9C74F"/>
+    </radialGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#8A3B12" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="600" height="420" fill="url(#bg)"/>
+  <circle cx="300" cy="212" r="165" fill="#FFFFFF" filter="url(#shadow)"/>
+  <circle cx="300" cy="212" r="144" fill="url(#crust)"/>
+  <circle cx="300" cy="212" r="126" fill="#D9381E"/>
+  <circle cx="300" cy="212" r="118" fill="url(#cheese)"/>
+  <!-- Slice lines -->
+  <g stroke="#E69F38" stroke-width="2" opacity="0.55">
+    <line x1="300" y1="86" x2="300" y2="338"/>
+    <line x1="174" y1="212" x2="426" y2="212"/>
+    <line x1="211" y1="123" x2="389" y2="301"/>
+    <line x1="389" y1="123" x2="211" y2="301"/>
+  </g>
+  <!-- Pepperoni & Mozzarella -->
+  <circle cx="255" cy="160" r="20" fill="#C92A1D"/>
+  <circle cx="348" cy="165" r="19" fill="#C92A1D"/>
+  <circle cx="245" cy="252" r="21" fill="#C92A1D"/>
+  <circle cx="352" cy="256" r="20" fill="#C92A1D"/>
+  <circle cx="300" cy="214" r="18" fill="#C92A1D"/>
+  <circle cx="298" cy="130" r="14" fill="#FFFDF5"/>
+  <circle cx="212" cy="208" r="14" fill="#FFFDF5"/>
+  <circle cx="386" cy="215" r="13" fill="#FFFDF5"/>
+  <circle cx="304" cy="292" r="15" fill="#FFFDF5"/>
+  <!-- Basil leaves -->
+  <path d="M276 184c14-12 28-4 24 12-14 8-26 2-24-12z" fill="#2F9E44"/>
+  <path d="M326 236c14-10 26-2 22 12-14 8-24 2-22-12z" fill="#2F9E44"/>
+  <path d="M262 272c12-10 24-3 20 10-12 7-22 2-20-10z" fill="#37B24D"/>
+  <path d="M324 140c12-9 22-2 19 10-12 6-20 1-19-10z" fill="#37B24D"/>
+</svg>

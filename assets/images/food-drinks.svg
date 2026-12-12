@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" fill="none">
+  <defs>
+    <radialGradient id="bgd" cx="50%" cy="50%" r="65%">
+      <stop offset="0%" stop-color="#FFF8EE"/>
+      <stop offset="100%" stop-color="#FFE6CC"/>
+    </radialGradient>
+    <linearGradient id="mango" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFB703"/>
+      <stop offset="100%" stop-color="#FB8500"/>
+    </linearGradient>
+    <linearGradient id="coffee" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F7EDE2"/>
+      <stop offset="45%" stop-color="#C68B59"/>
+      <stop offset="100%" stop-color="#6F4E37"/>
+    </linearGradient>
+    <filter id="dshadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#5C3116" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="600" height="420" fill="url(#bgd)"/>
+  <!-- Straw 1 -->
+  <path d="M235 125l24-52h18" stroke="#FF6B35" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Glass 1: Iced Caramel Latte -->
+  <path d="M168 122h112l-14 218c-1 10-9 18-19 18h-46c-10 0-18-8-19-18l-14-218z" fill="#FFFFFF" filter="url(#dshadow)"/>
+  <path d="M176 136h96l-12 198c-1 7-6 12-13 12h-46c-7 0-12-5-13-12l-12-198z" fill="url(#coffee)"/>
+  <!-- Ice cubes -->
+  <rect x="194" y="150" width="26" height="26" rx="6" fill="#FFFFFF" opacity="0.55" transform="rotate(-12 194 150)"/>
+  <rect x="226" y="156" width="24" height="24" rx="6" fill="#FFFFFF" opacity="0.55" transform="rotate(14 226 156)"/>
+  <!-- Straw 2 -->
+  <path d="M378 118l20-48h16" stroke="#22C55E" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Glass 2: Mango Passion Smoothie -->
+  <path d="M322 114h112l-14 226c-1 10-9 18-19 18h-46c-10 0-18-8-19-18l-14-226z" fill="#FFFFFF" filter="url(#dshadow)"/>
+  <path d="M330 128h96l-12 206c-1 7-6 12-13 12h-46c-7 0-12-5-13-12l-12-206z" fill="url(#mango)"/>
+  <ellipse cx="378" cy="128" rx="48" ry="10" fill="#FFE599"/>
+  <path d="M366 112c12-10 24-3 20 10-12 7-22 2-20-10z" fill="#2F9E44"/>
+</svg>
